@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A local-first web app for reviewing photos and videos for deepfake-style manipulation signals."
+    />
+    <title>Deepfake Recognizer</title>
+    <link rel="stylesheet" href="styles.css?v=10" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav class="sidebar" aria-label="Application navigation">
+        <a class="brand" href="#analyze" aria-label="Deepfake Recognizer home">
+          <span class="brand-mark" aria-hidden="true">DR</span>
+          <span>Deepfake Recognizer</span>
+        </a>
+        <div class="nav-links">
+          <a href="#analyze" class="nav-link active">Analyze</a>
+          <a href="#reports" class="nav-link">Reports</a>
+          <a href="#project" class="nav-link">Project</a>
+          <a href="#privacy" class="nav-link">Privacy</a>
+        </div>
+      </nav>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Local forensic review</p>
+            <h1>Check photos and videos for AI or deepfake signals.</h1>
+            <p class="lede">
+              Upload media, scan AI-generator metadata, sample visual evidence in the browser, and get a risk score
+              with the exact signals that influenced it.
+            </p>
+            <p class="credit-line">
+              Made by Prisha Shinde under the supervision of Ranjit Sarangi in Aptech Lab.
+            </p>
+          </div>
+          <button id="resetButton" class="icon-button" title="Reset analysis" aria-label="Reset analysis">
+            <span aria-hidden="true">R</span>
+          </button>
+        </header>
+
+        <section id="analyze" class="tool-layout" aria-label="Deepfake analysis tool">
+          <div class="main-panel">
+            <section id="dropZone" class="drop-zone" tabindex="0">
+              <input id="fileInput" type="file" accept="image/*,video/*" />
+              <div class="upload-icon" aria-hidden="true">
+                <span></span>
+              </div>
+              <h2>Drop a photo or video here</h2>
+              <p>PNG, JPG, WebP, MP4, MOV, and browser-supported formats work best.</p>
+              <button id="chooseButton" class="primary-button">Choose file</button>
+            </section>
+
+            <section id="analysisView" class="analysis-view hidden" aria-live="polite">
+              <div class="media-panel">
+                <img id="imagePreview" class="preview hidden" alt="Uploaded image preview" />
+                <video id="videoPreview" class="preview hidden" controls muted playsinline></video>
+                <canvas id="analysisCanvas" class="hidden"></canvas>
+              </div>
+            </section>
+          </div>
+
+          <aside class="result-panel">
+            <div class="score-wrap">
+              <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="52"></circle>
+                <circle id="scoreArc" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <div>
+                <div id="scoreValue" class="score-value">0%</div>
+                <div id="scoreLabel" class="score-label">Waiting</div>
+              </div>
+            </div>
+
+            <div class="verdict">
+              <span id="verdictDot" class="verdict-dot"></span>
+              <strong id="verdictText">No file analyzed</strong>
+            </div>
+
+            <div id="progressText" class="progress-text">Ready</div>
+            <p class="confidence-note">A low score means low detected evidence, not proof that the media is real.</p>
+
+            <section class="truth-check" aria-label="Ground truth check">
+              <div>
+                <h3>Ground truth check</h3>
+                <p>Known source</p>
+              </div>
+              <div class="truth-buttons" role="group" aria-label="Known source">
+                <button id="truthRealButton" type="button" data-truth="real">Real</button>
+                <button id="truthAiButton" type="button" data-truth="ai">AI-made</button>
+              </div>
+              <strong id="truthStatus" class="truth-status">Choose after analysis</strong>
+            </section>
+
+            <div class="metrics">
+              <div>
+                <span>Texture noise</span>
+                <meter id="textureMeter" min="0" max="100" value="0"></meter>
+              </div>
+              <div>
+                <span>Compression mismatch</span>
+                <meter id="compressionMeter" min="0" max="100" value="0"></meter>
+              </div>
+              <div>
+                <span>Lighting imbalance</span>
+                <meter id="lightingMeter" min="0" max="100" value="0"></meter>
+              </div>
+              <div>
+                <span>Temporal flicker</span>
+                <meter id="flickerMeter" min="0" max="100" value="0"></meter>
+              </div>
+            </div>
+
+            <div class="notes">
+              <h3>Signals found</h3>
+              <ul id="signalList"></ul>
+            </div>
+          </aside>
+        </section>
+
+        <section id="reports" class="content-band">
+          <div>
+            <p class="eyebrow">Review history</p>
+            <h2>Recent reports</h2>
+          </div>
+          <div id="reportList" class="report-list">
+            <article class="empty-report">
+              <strong>No reports yet</strong>
+              <span>Analyze a file to create a local report summary.</span>
+            </article>
+          </div>
+        </section>
+
+        <section id="project" class="content-band project-band">
+          <div>
+            <p class="eyebrow">Student project</p>
+            <h2>How this app was made</h2>
+            <p>
+              This Deepfake Recognizer was made by student Prisha Shinde under the supervision of Ranjit Sarangi in
+              Aptech Lab. It is built as a local-first browser project for learning, demonstration, and basic media
+              review.
+            </p>
+          </div>
+          <div class="component-grid" aria-label="Project components">
+            <article>
+              <strong>Frontend interface</strong>
+              <span>HTML sections create the upload area, result sidebar, reports, privacy note, and project panel.</span>
+            </article>
+            <article>
+              <strong>Visual design</strong>
+              <span>CSS controls the white and gray layout, responsive panels, score ring, meters, and truth-check controls.</span>
+            </article>
+            <article>
+              <strong>Media input</strong>
+              <span>Browser file APIs load photos and videos locally without uploading user files to a server.</span>
+            </article>
+            <article>
+              <strong>Analysis logic</strong>
+              <span>JavaScript samples image pixels and video frames, checks metadata hints, and calculates a risk score.</span>
+            </article>
+            <article>
+              <strong>Ground truth check</strong>
+              <span>The Real and AI-made buttons help students compare the detector result with a known sample label.</span>
+            </article>
+            <article>
+              <strong>Deployment files</strong>
+              <span>Netlify settings and a build-check script keep the static app ready for presentation or hosting.</span>
+            </article>
+          </div>
+        </section>
+
+        <section id="privacy" class="content-band privacy-band">
+          <div>
+            <p class="eyebrow">Privacy</p>
+            <h2>Files stay in your browser.</h2>
+          </div>
+          <p>
+            This version does not upload media to a server. It uses browser APIs to inspect metadata, pixels, and video
+            frames, then stores only short report summaries in this page while it is open.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js?v=10"></script>
+  </body>
+</html>

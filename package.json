@@ -1,0 +1,19 @@
+{
+  "name": "deepfake-recognizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local-first deepfake signal review web app for photos and videos.",
+  "scripts": {
+    "start": "python -m http.server 5173",
+    "build": "node scripts/build-check.js"
+  },
+  "keywords": [
+    "deepfake",
+    "forensics",
+    "image-analysis",
+    "video-analysis"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {}
+}
